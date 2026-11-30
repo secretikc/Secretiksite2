@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000"><title>Админ-панель — ВАС ЗАМЕТИЛИ</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#000;color:#eee;font-family:Arial,sans-serif;padding:24px}
+    main{max-width:900px;margin:0 auto}h1{letter-spacing:2px}section,.entry{border:1px solid #444;padding:20px;margin:16px 0;background:#080808;border-radius:4px}
+    input{width:100%;padding:13px;background:#111;border:1px solid #666;color:#fff;font-size:16px;margin:10px 0}
+    button{padding:11px 16px;background:#fff;color:#000;border:0;border-radius:3px;font-weight:bold;cursor:pointer;margin:4px 6px 4px 0}
+    button.danger{background:#a00000;color:#fff}.muted{color:#aaa;font-size:13px}.entry p{overflow-wrap:anywhere}#message{min-height:20px;color:#ff8888}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  </style>
+</head>
+<body><main>
+  <div class="top"><h1>АДМИН-ПАНЕЛЬ</h1><button id="logout" hidden>Выйти</button></div>
+  <section id="loginBox"><h2>Вход администратора</h2><form id="loginForm"><label for="password">Пароль администратора</label><input id="password" type="password" maxlength="256" autocomplete="current-password" required><button type="submit">Войти</button></form></section>
+  <section id="entriesBox" hidden><h2>Временные игровые записи</h2><p class="muted">Все записи хранятся только в оперативной памяти сервера.</p><div id="entries"></div></section>
+  <p id="message" role="status" aria-live="polite"></p>
+</main>
+<script>
+  const loginBox=document.getElementById('loginBox'), entriesBox=document.getElementById('entriesBox');
+  const message=document.getElementById('message'), logoutButton=document.getElementById('logout');
+  async function api(url, options={}) {
+    const response=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(data.error||'Ошибка запроса.');
+    return data;
+  }
+  function showAdmin(){loginBox.hidden=true;entriesBox.hidden=false;logoutButton.hidden=false;loadEntries();}
+  async function loadEntries(){
+    try{
+      const data=await api('/api/admin/entries'); const root=document.getElementById('entries'); root.replaceChildren();
+      if(!data.entries.length){root.textContent='Пока записей нет.';return;}
+      data.entries.forEach(entry=>{
+        const card=document.createElement('article');card.className='entry';
+        const title=document.createElement('h3');title.textContent='Игровая запись';
+        const alias=document.createElement('p');alias.textContent='Игровой псевдоним: '+entry.gameAlias;
+        const code=document.createElement('p');code.textContent='Игровой код: '+entry.gameCode;
+        const date=document.createElement('p');date.className='muted';date.textContent='Дата и время: '+new Date(entry.createdAt).toLocaleString();
+        const del=document.createElement('button');del.className='danger';del.textContent='Удалить';
+        del.addEventListener('click',async()=>{try{await api('/api/admin/entries/'+encodeURIComponent(entry.id),{method:'DELETE'});loadEntries();}catch(e){message.textContent=e.message;}});
+        card.append(title,alias,code,date,del);root.append(card);
+      });
+    }catch(error){message.textContent=error.message; if(error.message.includes('Требуется вход')) resetLogin();}
+  }
+  function resetLogin(){loginBox.hidden=false;entriesBox.hidden=true;logoutButton.hidden=true;}
+  document.getElementById('loginForm').addEventListener('submit',async e=>{
+    e.preventDefault();message.textContent='';
+    try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:document.getElementById('password').value})});document.getElementById('password').value='';showAdmin();}
+    catch(error){message.textContent=error.message;}
+  });
+  logoutButton.addEventListener('click',async()=>{
+    try{const data=await api('/api/admin/logout',{method:'POST'});message.textContent=data.message;document.getElementById('entries').replaceChildren();resetLogin();}
+    catch(error){message.textContent=error.message;}
+  });
+</script></body></html>
