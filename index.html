@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ВАС ЗАМЕТИЛИ</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="eye" aria-hidden="true"><div class="iris"><div class="pupil"></div></div></div>
+    <h1>ВАС ЗАМЕТИЛИ</h1>
+    <p class="prompt">ХОЧЕШЬ УЗНАТЬ СВОЙ СЕКРЕТИК?</p>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <p class="register">ЗАРЕГИСТРИРУЙСЯ</p>
+    <form id="quest-form">
+      <label for="email">Секретная почта <span>(выдуманный адрес)</span></label>
+      <input id="email" name="email" type="text" maxlength="80" placeholder="например, quest123@example.com" autocomplete="off" required>
+      <label for="code">Секретный код <span>(придумай сам)</span></label>
+      <input id="code" name="code" type="text" maxlength="40" placeholder="код для квеста, не пароль" autocomplete="off" required>
+      <label class="consent"><input id="consent" type="checkbox" required> Согласие на заключение контракта</label>
+      <p class="notice">Это шуточный квест. Используй только выдуманные данные. Не вводи настоящую почту, пароль или личную информацию.</p>
+      <button type="submit">ОТПРАВИТЬ</button>
+      <p id="status" role="status"></p>
+    </form>
+  </main>
+  <script src="/script.js"></script>
+</body></html>
