@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: vas-zametili
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
