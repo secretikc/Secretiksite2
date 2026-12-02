@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>ВАС ЗАМЕТИЛИ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <div class="eye" aria-hidden="true">
+      <div class="eye-ring"><div class="pupil"></div></div>
+    </div>
+
+    <h1>ВАС ЗАМЕТИЛИ</h1>
+    <p class="prompt">ХОЧЕШЬ УЗНАТЬ СВОЙ СЕКРЕТИК?</p>
+    <p class="register-title">ЗАРЕГИСТРИРУЙСЯ</p>
+    <div class="arrow" aria-hidden="true">↓</div>
+
+    <form id="secret-form" autocomplete="off">
+      <label for="secret-email">Секретная почта (выдуманная)</label>
+      <input id="secret-email" name="secret-email" type="text"
+             placeholder="придумай любой адрес" required>
+
+      <label for="secret-code">Секретный код (не настоящий пароль)</label>
+      <input id="secret-code" name="secret-code" type="text"
+             placeholder="придумай секретный код" required>
+
+      <label class="agreement">
+        <input id="agreement" type="checkbox" required>
+        <span>Согласие на заключение контракта</span>
+      </label>
+
+      <button type="submit">ОТПРАВИТЬ</button>
+      <p class="note">Это шуточная демо-страница. Не вводи настоящие пароли или личные данные.</p>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
